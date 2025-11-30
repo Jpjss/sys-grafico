@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard de Vendas - Chart.js</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-left">
+                <div class="logo">
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M3 3v18h18"></path>
+                        <path d="M18 17V9"></path>
+                        <path d="M13 17V5"></path>
+                        <path d="M8 17v-3"></path>
+                    </svg>
+                </div>
+                <div>
+                    <h1>Dashboard de Vendas</h1>
+                    <p class="subtitle">Ranking em tempo real com atualização automática</p>
+                </div>
+            </div>
+            <div class="header-right">
+                <div class="badge badge-outline">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <path d="M12 6v6l4 2"></path>
+                    </svg>
+                    <span id="lastUpdate">--:--:--</span>
+                </div>
+                <div class="badge badge-primary">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M22 12h-4l-3 9L9 3l-3 9H2"></path>
+                    </svg>
+                    <span id="totalProdutos">0 produtos</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Controles -->
+        <div class="controls-card">
+            <div class="controls-grid">
+                <div class="control-group">
+                    <label>Limite de Produtos</label>
+                    <select id="limite" class="select">
+                        <option value="5">5 produtos</option>
+                        <option value="10" selected>10 produtos</option>
+                        <option value="15">15 produtos</option>
+                        <option value="20">20 produtos</option>
+                    </select>
+                </div>
+
+                <div class="control-group">
+                    <label>Intervalo de Atualização</label>
+                    <select id="intervalo" class="select">
+                        <option value="2000">2 segundos</option>
+                        <option value="5000" selected>5 segundos</option>
+                        <option value="10000">10 segundos</option>
+                        <option value="30000">30 segundos</option>
+                    </select>
+                </div>
+
+                <div class="control-group">
+                    <label>Ordenação</label>
+                    <select id="ordem" class="select">
+                        <option value="desc" selected>Maior para Menor</option>
+                        <option value="asc">Menor para Maior</option>
+                    </select>
+                </div>
+
+                <div class="control-group">
+                    <label>Controles</label>
+                    <div class="button-group">
+                        <button id="btnAtualizar" class="btn btn-outline">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M21.5 2v6h-6"></path>
+                                <path d="M2.5 22v-6h6"></path>
+                                <path d="M2 11.5a10 10 0 0 1 18.8-4.3M22 12.5a10 10 0 0 1-18.8 4.2"></path>
+                            </svg>
+                            Atualizar
+                        </button>
+                        <button id="btnToggleAuto" class="btn btn-primary">
+                            Pausar
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Gráfico -->
+        <div class="chart-card">
+            <div class="chart-header">
+                <h2>Ranking de Vendas</h2>
+                <p class="chart-subtitle">Barras animadas que se atualizam automaticamente</p>
+            </div>
+            
+            <div class="chart-container">
+                <div id="loading" class="loading">
+                    <svg class="spinner" width="48" height="48" viewBox="0 0 24 24">
+                        <circle class="spinner-circle" cx="12" cy="12" r="10" stroke-width="4"></circle>
+                    </svg>
+                    <p>Carregando dados...</p>
+                </div>
+                <canvas id="salesChart"></canvas>
+            </div>
+        </div>
+
+        <!-- Informações -->
+        <div class="info-card">
+            <div class="info-grid">
+                <div class="info-item">
+                    <h3>Status da Atualização</h3>
+                    <p id="statusAtualizacao" class="info-value">Ativa</p>
+                </div>
+                <div class="info-item">
+                    <h3>Próxima Atualização</h3>
+                    <p id="proximaAtualizacao" class="info-value">5s</p>
+                </div>
+                <div class="info-item">
+                    <h3>Total de Vendas</h3>
+                    <p id="totalVendas" class="info-value">R$ 0,00</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
